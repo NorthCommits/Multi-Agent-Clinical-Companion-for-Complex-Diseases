@@ -1,0 +1,97 @@
+{
+  "registry_version": "1.0.0",
+  "last_updated": "2025-11-18T00:00:00Z",
+  "agents": [
+    {
+      "name": "CoordinatorAgent",
+      "description": "Orchestrates multi-agent clinical diagnosis workflow",
+      "version": "1.0.0",
+      "capabilities": [
+        "workflow_orchestration",
+        "agent_discovery",
+        "result_aggregation"
+      ],
+      "endpoint": "http://localhost:8000/coordinator",
+      "health_check_endpoint": "http://localhost:8000/health",
+      "authentication": "bearer",
+      "metadata": {
+        "role": "orchestrator",
+        "domain": "clinical_workflow"
+      }
+    },
+    {
+      "name": "SymptomAnalyzerAgent",
+      "description": "Extracts and structures clinical symptoms from natural language",
+      "version": "1.0.0",
+      "capabilities": [
+        "symptom_extraction",
+        "clinical_structuring",
+        "severity_assessment"
+      ],
+      "endpoint": "http://localhost:8001/symptom-analyzer",
+      "health_check_endpoint": "http://localhost:8001/health",
+      "authentication": "bearer",
+      "metadata": {
+        "role": "analyzer",
+        "domain": "symptomatology",
+        "expected_response_time_ms": 5000
+      }
+    },
+    {
+      "name": "MedicalLiteratureAgent",
+      "description": "Retrieves evidence-based medical knowledge and research",
+      "version": "1.0.0",
+      "capabilities": [
+        "medical_knowledge_retrieval",
+        "pattern_matching",
+        "evidence_synthesis"
+      ],
+      "endpoint": "http://localhost:8002/medical-literature",
+      "health_check_endpoint": "http://localhost:8002/health",
+      "metadata": {
+        "role": "knowledge_base",
+        "domain": "medical_literature",
+        "expected_response_time_ms": 6000
+      }
+    },
+    {
+      "name": "DifferentialDiagnosisAgent",
+      "description": "Generates ranked differential diagnoses based on clinical data",
+      "version": "1.0.0",
+      "capabilities": [
+        "differential_diagnosis",
+        "probability_assessment",
+        "clinical_reasoning",
+        "risk_stratification"
+      ],
+      "endpoint": "http://localhost:8003/differential-diagnosis",
+      "health_check_endpoint": "http://localhost:8003/health",
+      "authentication": "bearer",
+      "metadata": {
+        "role": "diagnostician",
+        "domain": "clinical_reasoning",
+        "expected_response_time_ms": 7000
+      }
+    },
+    {
+      "name": "TreatmentRecommendationAgent",
+      "description": "Provides evidence-based treatment and management recommendations",
+      "version": "1.0.0",
+      "capabilities": [
+        "treatment_planning",
+        "guideline_recommendations",
+        "risk_assessment",
+        "patient_education"
+      ],
+      "endpoint": "http://localhost:8004/treatment-recommendation",
+      "health_check_endpoint": "http://localhost:8004/health",
+      "authentication": "bearer",
+      "metadata": {
+        "role": "treatment_planner",
+        "domain": "therapeutics",
+        "expected_response_time_ms": 6000
+      }
+    }
+  ]
+}
+
